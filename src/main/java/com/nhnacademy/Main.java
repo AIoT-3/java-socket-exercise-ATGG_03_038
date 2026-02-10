@@ -25,9 +25,11 @@ public class Main {
 
         try {
             // TODO#1-1: 소켓을 생성하면서 서버에 연결하세요.
-
+            socket = new Socket(host, port);
             // TODO#1-2: 소켓이 생성되면, 연결 정보를 출력합니다.
             // getInetAddress(), getPort()로 원격 서버 정보를 확인할 수 있습니다.
+            System.out.printf("서버 연결 성공! 연결 정보: %s:%d%n",
+                    socket.getInetAddress().getHostAddress(), socket.getPort());
 
             System.out.println("터미널을 열고, netstat를 이용해 소켓 연결 상태를 확인합니다.");
             System.out.println("엔터를 입력하시면 종료합니다.");
