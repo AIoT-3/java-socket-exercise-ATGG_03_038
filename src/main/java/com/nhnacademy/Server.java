@@ -26,15 +26,15 @@ public class Server {
         int port = 12345;
 
         // TODO#1-1: 서버 소켓을 생성합니다.
-        try (ServerSocket serverSocket = null) {
+        try (ServerSocket serverSocket = new ServerSocket(port)) {
             System.out.println("소켓을 생성하고, 클라이언트의 연결 요청을 기다립니다.");
             // TODO#1-2: 서버 소켓 객체의 accept() 메서드를 이용해 클라이언트 접속을 기다립니다.
-            try (Socket socket = null) {
+            try (Socket socket = serverSocket.accept()) {
                 // TODO#1-3: 접속한 클라이언트의 정보를 출력합니다.
-                System.out.printf("클라이언트[%s:%d]가 연결되었습니다.", ...);
+                System.out.printf("클라이언트[%s:%d]가 연결되었습니다.", socket.getInetAddress().getHostAddress(), socket.getPort());
 
                 // TODO#1-4: 접속 후 생성된 소켓에서 InputStream을 얻어 Scanner 객체를 생성합니다.
-                try (Scanner socketIn = null) {
+                try (Scanner socketIn = new Scanner(socket.getInputStream())) {
 
                     while (!Thread.currentThread().isInterrupted()) {
                         System.out.println("메시지를 기다립니다.");
