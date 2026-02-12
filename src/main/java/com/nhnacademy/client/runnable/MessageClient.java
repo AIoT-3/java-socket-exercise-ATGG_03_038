@@ -69,7 +69,7 @@ public class MessageClient implements Runnable {
         try (
                 PrintWriter clientOut = new PrintWriter(clientSocket.getOutputStream(), true);
                 BufferedReader clientIn = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-                BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in));) {
+                BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in))) {
 
             System.out.print("send-message:");
             String userMessage = null;
