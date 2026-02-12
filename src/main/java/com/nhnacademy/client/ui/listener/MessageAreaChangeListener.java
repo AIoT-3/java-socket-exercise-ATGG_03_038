@@ -35,6 +35,7 @@ public class MessageAreaChangeListener implements DocumentListener {
     @Override
     public void removeUpdate(DocumentEvent e) {
         //TODO#3-6-2 handleTextChange() method를 호출 합니다.
+        handleTextChange();
     }
 
     @Override
