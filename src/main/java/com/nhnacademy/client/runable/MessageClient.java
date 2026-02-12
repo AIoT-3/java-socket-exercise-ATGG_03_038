@@ -72,7 +72,7 @@ public class MessageClient implements Runnable {
             - 즉 message의 수신과 송신을 비동기 적으로 처리하기 위함.
             - 지금 까지는 client -> message를 server에 전송 server는 client에게 응답하는 방식. 즉 동기방식
          */
-        ReceivedMessageClient receivedMessageClient = new ReceivedMessageClient(clientSocket, subject);;
+        ReceivedMessageClient receivedMessageClient = new ReceivedMessageClient(clientSocket, subject);
         Thread thread = new Thread(receivedMessageClient);
         thread.start();
     }
