@@ -30,13 +30,21 @@ public class TimeResponse implements Response {
     @Override
     public String execute(String value) {
         //TODO#1 LocalDateTime을 이용해서 현재 시간을 설정하세요.
-        LocalDateTime now = null;
+        LocalDateTime now = LocalDateTime.now();
 
         //TODO#2 value(date format) "" or null 이면 DEFAULT_DATETIME_FORMAT 으로 반환 합니다.
-
+        String pattern = value;
+        if (StringUtils.isEmpty(pattern)) {
+            pattern = DEFAULT_DATETIME_FORMAT;
+        }
 
         //TODO#3  value(date format) 의해서 formatting 하는 과정에서 value의 형식이 잘못 되었 다면 DEFAULT_DATETIME_FORMAT 으로 반환 합니다.
 
-        return null;
+        try {
+            return now.format(DateTimeFormatter.ofPattern(pattern));
+        } catch (IllegalArgumentException e) {
+            // 사용자가 이상한 형식(예: "time qqqq")을 입력해서 에러가 나면, 그냥 기본 형식으로 반환
+            return now.format(DateTimeFormatter.ofPattern(DEFAULT_DATETIME_FORMAT));
+        }
     }
 }
