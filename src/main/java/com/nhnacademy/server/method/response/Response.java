@@ -27,7 +27,7 @@ public interface Response {
          * true
          * - getMethod()를 이용해서 구현하세요.
          */
-        return false;
+        return getMethod().equals(method);
     }
 
 }
