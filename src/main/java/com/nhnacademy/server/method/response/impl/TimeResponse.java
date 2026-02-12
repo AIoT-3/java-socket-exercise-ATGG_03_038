@@ -33,18 +33,17 @@ public class TimeResponse implements Response {
         LocalDateTime now = LocalDateTime.now();
 
         //TODO#2 value(date format) "" or null 이면 DEFAULT_DATETIME_FORMAT 으로 반환 합니다.
-        String pattern = value;
-        if (StringUtils.isEmpty(pattern)) {
-            pattern = DEFAULT_DATETIME_FORMAT;
+        if(value == null || value.isBlank()){
+            return DateTimeFormatter.ofPattern(DEFAULT_DATETIME_FORMAT).format(now);
         }
 
         //TODO#3  value(date format) 의해서 formatting 하는 과정에서 value의 형식이 잘못 되었 다면 DEFAULT_DATETIME_FORMAT 으로 반환 합니다.
 
         try {
-            return now.format(DateTimeFormatter.ofPattern(pattern));
+            return DateTimeFormatter.ofPattern(value).format(now);
         } catch (IllegalArgumentException e) {
             // 사용자가 이상한 형식(예: "time qqqq")을 입력해서 에러가 나면, 그냥 기본 형식으로 반환
-            return now.format(DateTimeFormatter.ofPattern(DEFAULT_DATETIME_FORMAT));
+            return DateTimeFormatter.ofPattern(DEFAULT_DATETIME_FORMAT).format(now);
         }
     }
 }
