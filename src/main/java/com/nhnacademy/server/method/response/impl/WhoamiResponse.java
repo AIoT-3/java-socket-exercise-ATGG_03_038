@@ -19,14 +19,16 @@ public class WhoamiResponse implements Response {
     @Override
     public String getMethod() {
         //TODO#1-1 method = "whoami" 설정 합니다.
-        return "";
+        return "whoami";
     }
 
     @Override
     public String execute(String value) {
         //TODO#1-2 로그인되어 있지 않다면 "login required!"  반환 합니다.
-
+        if(!Session.isLogin()){
+            return "login required!";
+        }
         //TODO#1-3 로그인 되어 있다면 my id is [marco] 형식으로 응답 합니다.
-        return "";
+        return String.format("my id is [%s]", Session.getCurrentId());
     }
 }
